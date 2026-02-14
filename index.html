@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get The Link</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  font-family: Arial, sans-serif;
+}
+
+.button {
+  padding: 18px 36px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: #2563eb;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.5);
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.6);
+}
+
+@media (max-width: 480px) {
+  .button {
+    width: 80%;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="cta"></div>
+
+<script>
+var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+var isInstagram = userAgent.indexOf("Instagram") > -1;
+var isAndroid = /Android/i.test(userAgent);
+
+var normalButton = `
+<a href="https://lockedpage1.space/cl/i/n66w56" class="button">
+Get The Link Now
+</a>
+`;
+
+var instagramButton = `
+<a href="intent://lockedpage1.space/cl/i/n66w56/#Intent;scheme=https;package=com.android.chrome;end"
+class="button">
+Open in Browser to Continue
+</a>
+`;
+
+if (isInstagram && isAndroid) {
+  document.getElementById("cta").innerHTML = instagramButton;
+} else {
+  document.getElementById("cta").innerHTML = normalButton;
+}
+</script>
+
+</body>
+</html>
